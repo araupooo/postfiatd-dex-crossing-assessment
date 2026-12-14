@@ -1,0 +1,13 @@
+case=best-first fills=[('B', 50, 'filled'), ('A', 30, 'partial')] remaining=0 result=ACCEPT best-first
+case=partial fills=[('B', 30, 'partial')] result=ACCEPT partial
+case=expired-skipped fills=[('E', 0, 'skipped-expired'), ('F', 40, 'partial')] result=ACCEPT expired-skipped
+case=worse-not-crossed remaining=100 result=ACCEPT limit-respected
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=best-first final=ACCEPT best-first expected=ACCEPT best-first
+result case=expired-skipped final=ACCEPT expired-skipped expected=ACCEPT expired-skipped
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=partial final=ACCEPT partial expected=ACCEPT partial
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=worse-not-crossed final=ACCEPT limit-respected expected=ACCEPT limit-respected
+harness=PASS
